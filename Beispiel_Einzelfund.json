@@ -1,0 +1,45 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": ["32TPT", "49739", "53872"]
+      },
+      "properties": {
+        "id": 1,
+        "sensor": "Magnetometer",
+        "unit": "nT",
+        "detection_confidence": 0.92,
+        "status": "Unbestätigt",
+        "source": "UAV",
+        "depth_estimate": -0.2,
+        "last_update": "2026-11-11T09:30:00Z",
+        "image": "images/UXO-20261111-001.jpg",
+        "geotiff": "data/minegeo_ZUG-01.tif",
+        "hazard_id": "ZUG-01",
+        "hazard_status": "suspected",
+        "land_use": "Gipfelplattform / Aussichtspunkt",
+        "accessibility": "Zugang über Seilbahn und Klettersteig, Gipfelbereich mit Besucherverkehr",
+        "survey_type": "technical",
+        "data_source": "KI",
+        "verification_type": "visuell",
+        "dtg": "110815ZNOV26",
+        "reporting_unit": "LLPiKp 270",
+        "linkup_location": "32TPT, 49477, 52386",
+        "linkup_method": "Funkfrequenz",
+        "type": "Granate, Hand",
+        "subtype": "HE-FRAG",
+        "amount": "1 EA",
+        "description": "Zylindrischer Körper mit Splittermantel, Länge ca. 12 cm, stark korrodiert",
+        "location": "32TPT, 49739, 53872",
+        "tactical_situation": "Low",
+        "collateral_dmg": "Gipfelkreuz und Aussichtsplattform mit Besucherverkehr unmittelbar angrenzend",
+        "protective_actions": "Gipfelbereich gesperrt, Seilbahnbetrieb vorübergehend eingestellt",
+        "recommended_priority": "urgent",
+        "rank_name": "HF Müller"
+      }
+    }
+  ]
+}
