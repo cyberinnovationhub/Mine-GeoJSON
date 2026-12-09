@@ -73,7 +73,6 @@ This standard is:
 - **Koordinatensystem:** **MGRS / UTMREF (WGS84) -** [abweichend von GeoJSON-Vorgabe WGS84]
     - Hinweis: Obwohl GeoJSON offiziell WGS84 (Längengrad/Breitengrad) vorschreibt, verwendet Mine-GeoJSON aus praktischen und taktischen Gründen den NATO Standard MGRS. Systeme, die Mine-GeoJSON verarbeiten, müssen dies berücksichtigen.
 - **Zeitformat:** ISO 8601 (z. B. 2025-03-20T10:45:00Z)
-    - Alternativ kann zusätzlich die militärische Datum-Zeit-Gruppe (DTG) verwendet werden (z. B. 260900AMAR25 für 26. März 2025, 09:00 Uhr UTC+1).
 
 ### 3. Technical specifications
 
@@ -83,7 +82,6 @@ This standard is:
 - **Coordinate system**: MGRS / UTMREF (WGS84) – [Deviating from GeoJSON Specification WGS84]
     - Note: Although GeoJSON officially requires WGS84 (longitude/latitude), Mine-GeoJSON uses the NATO MGRS standard for practical and tactical reasons. Systems processing Mine-GeoJSON must take this into account.
 - **Time format**: ISO 8601 (e.g. 2025-03-20T10:45:00Z)
-    - Alternatively, the DTG may also be used (e.g. 260900AMAR25 for 26 March 2025, 09:00 UTC+1).
 
 
 ---
@@ -107,11 +105,7 @@ Beispielstruktur (vereinfacht):
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          "32UPE",
-          "60003",
-          "85055"
-        ]
+        "coordinates": ["32TPT", "49739", "53872"]
       },
       "properties": {
         "id": 1,
@@ -145,11 +139,7 @@ Example structure (simplified):
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          "32UPE",
-          "60003",
-          "85055"
-        ]
+        "coordinates": ["32TPT", "49739", "53872"]
       },
       "properties": {
         "id": 1,
@@ -195,13 +185,13 @@ These definitions are binding for all manufacturers and systems implementing Min
 | 17 | `verification_type` | IMSMA | Art der Überprüfung nach Sondierung[Freitext: “visuell”, “manuell”, “etc.”)  <br/> Type of verification after probing [free text: “visually”, “manually”, “etc.”) | String |
 | 18 | `dtg` | NATO-STANAG 2221 | Datum-Zeit-Gruppe des Fundes / der Messung[z. B. “260900Amar25”] <br/> Date-time group of the find/measurement [e.g. “260900Amar25”] | String |
 | 19 | `reporting_unit` | NATO-STANAG 2221 | Meldende Einheit [z.B. “LLPiKp 270”]  <br/> Reporting unit [e.g. “270 AB Engr Coy”] | String |
-| 20 | `linkup_location` | NATO-STANAG 2221 | Ort für Verbindungsaufnahme mit meldender Einheit (UTM-Format)[z.B. “34769, 55761”] <br/> Location for establishing communication with to reporting unit (UTM format) [e.g. “34769, 55761”] | String |
+| 20 | `linkup_location` | NATO-STANAG 2221 | Ort für Verbindungsaufnahme mit meldender Einheit (UTM-Format)[z.B. 32TPT 49739 53872] <br/> Location for establishing communication with to reporting unit (UTM format) [e.g. 32TPT 49739 53872] | String |
 | 21 | `linkup_method` | NATO-STANAG 2221 | Kommunikationsart für Verbindungsaufnahme mit meldender Einheit[z.B. “Funkfrequenz” , “Sichtzeichen”] <br/> Communication type for establishing communication with reporting unit [e.g. “radio frequency”, “visual signal”] | String |
 | 22 | `type` | NATO-STANAG 2221 | Art des Kampfmittels[z.B. Geschoss, 155mm / Mine, Panzerabwehr/Schützenabwehr / Granate, Hand] <br/> Type of explosive ordnance [e.g. shell, 155mm / mine, anti-tank / antipersonnel / grenade, hand] | String |
 | 23 | `subtype` | NATO-STANAG 2221 | Munitionssorte des Kampfmittels [z.B. HE / HE-FRAG / AP / HEAT / APHE / …] <br/> Ammunition type of ordnance [e.g. HE / HE - FRAG / AP / HEAT / APHE / …] | String |
 | 24 | `amount` | NATO-STANAG 2221 | Anzahl der Kampfmittel [z.B. 2 EA (“each”)] <br/> number of EOs [e.g. 2 EA (“each”)] | String | 
 | 25 | `description` | NATO-STANAG 2221 | Freitextbeschreibung des Kampfmittels [z.B. zylindrisches Geschoss, Kaliber ca. 155mm, mit kegelförmiger Spitze] <br/> Free text description of the ordnance [e.g. cylindrical projectile, calibre approx. 155mm, with conical tip] | String |
-| 26 | `location` | NATO-STANAG 2221 | Fundort des Kampfmittels - MGRS[z.B.”32UNB, 34769, 55761”] <br/> Location of the ordnance item – MGRS [ e.g. “32UNB, 34769, 55761”] | String |
+| 26 | `location` | NATO-STANAG 2221 | Fundort des Kampfmittels - MGRS[z.B.[32TPT 49739 53872] <br/> Location of the ordnance item – MGRS [ e.g. 32TPT 49739 53872] | String |
 | 27 | `tactical_situation` | NATO-STANAG 2221 | Einfluss des gefundenen Kampfmittels auf die eigene Auftragserfüllung [”None” , “Low”, “Medium”, “High”] <br/> Influence of the found ordnance on own mission performance [ˮNoneˮ, "Lowˮ, "Mediumˮ," Highˮ] | String |
 | 28 | `collateral_dmg` | NATO-STANAG 2221 | Bereits eingetretene oder mögliche Begleitschäden [z.B. “Funkturm als kritische Infrastruktur direkt nebenan”] <br/> [e.g. "Radio tower as critical infrastructure directly adjoining”] | String |
 | 29 | `protective_actions` | NATO-STANAG 2221 | eingeleitete Schutzmaßnahmen [z.B. “umliegende Häuser evakuiert”] <br/> Protective measures initiated [e.g. “surrounding houses evacuated”] | String |
@@ -377,7 +367,7 @@ The following are typical use cases where Mine-GeoJSON is used. The examples sho
 "type": "Feature",
     "geometry": {
     "type": "Point",
-    "coordinates": ["32UPE", "60003", "85055"]
+    "coordinates": ["32TPT", "49739", "53872"]
     },
     
     "properties": {
@@ -398,7 +388,7 @@ The following are typical use cases where Mine-GeoJSON is used. The examples sho
         "data_source": "KI",
         "detection_confidence": 0.89,
         "reporting_unit": "LLPiKp 270",
-        "linkup_location": "32UPE, 61617, 89007"
+        "linkup_location": "[32TPT 49739 53872]"
         }
 }
 ```
